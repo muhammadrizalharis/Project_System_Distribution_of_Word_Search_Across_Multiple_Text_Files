@@ -14,13 +14,13 @@
 
 | No | Nama Lengkap | Peran |
 |----|-------------|-------|
-| 1 | **M. Taslim Januar** | Anggota |
-| 2 | **AL-HIZRA** | Anggota |
-| 3 | **Muhammad Rizal Haris** | **Ketua — Implementasi Penuh (seluruh kode, benchmark, dokumentasi, pengujian)** |
-| 4 | **Muh. Iqbal Tawakkal** | Anggota |
-| 5 | **Hamsah** | Anggota |
-| 6 | **Wafiq Azizah** | Anggota |
-| 7 | **Arsy Auliya Tihurua** | Anggota |
+| 1 | **M. Taslim Januar** | - |
+| 2 | **AL-HIZRA** | Pengujian |
+| 3 | **Muhammad Rizal Haris** | Ketua, Implementasi &Program Analisis |
+| 4 | **Muh. Iqbal Tawakkal** | Analisis & Interpretasi Data |
+| 5 | **Hamsah** | Review Kode |
+| 6 | **Wafiq Azizah** | Dokumentasi & Laporan |
+| 7 | **Arsy Auliya Tihurua** | Visualisasi |
 
 > **Mata Kuliah:** Algoritma Pemrograman Paralel
 > **Topik Kelas:** OpenMP — Pembagian Pencarian Kata pada Banyak File Teks
