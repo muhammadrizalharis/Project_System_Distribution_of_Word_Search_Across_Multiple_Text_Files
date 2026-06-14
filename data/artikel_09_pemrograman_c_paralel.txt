@@ -1,0 +1,104 @@
+Pemrograman C untuk Sistem Paralel
+
+Bahasa C adalah pilihan utama untuk pemrograman sistem paralel
+karena memberikan kontrol penuh atas memori dan performa tinggi.
+Pemahaman mendalam tentang C diperlukan untuk implementasi yang efisien.
+
+Manajemen Memori di C
+Alokasi memori dinamis:
+- malloc(size)      : alokasi memori tanpa inisialisasi
+- calloc(n, size)   : alokasi dan inisialisasi ke nol
+- realloc(ptr, size): ubah ukuran alokasi
+- free(ptr)         : bebaskan memori
+
+Dalam program paralel, alokasi memori harus thread-safe.
+malloc dari glibc sudah thread-safe, tetapi perlu diperhatikan
+bahwa banyak alokasi kecil bisa menyebabkan fragmentation.
+
+Pointer dan Array
+Memahami pointer sangat penting untuk pemrograman C efisien.
+Array multi-dimensi dan pointer array sering digunakan dalam
+pemrosesan data paralel.
+
+char **file_list;           // array of strings
+int results[N_FILES][N_MAX]; // 2D array untuk hasil
+
+Untuk data bersama antar thread, gunakan pointer ke data aslinya.
+Hindari menyalin data yang besar karena memakan memori dan waktu.
+
+Volatile dan Memory Barriers
+Keyword volatile mencegah kompiler mengoptimasi akses ke variabel
+yang dapat diubah oleh thread atau interrupt lain.
+
+Memory barrier (fence) memastikan urutan operasi memori:
+- Penting untuk lock-free programming
+- Mencegah speculative execution issues
+- Di OpenMP, barrier implisit ada di akhir parallel region
+
+Compiler Optimization dan OpenMP
+Flag optimisasi GCC:
+- -O0 : tanpa optimisasi (debug)
+- -O1 : optimisasi dasar
+- -O2 : optimisasi sedang (direkomendasikan)
+- -O3 : optimisasi agresif
+- -fopenmp: aktifkan OpenMP
+
+Penting: selalu uji program dengan optimisasi yang sesuai.
+Program tanpa optimisasi bisa 10-100x lebih lambat.
+
+Vectorization (SIMD)
+CPU modern mendukung SIMD (Single Instruction, Multiple Data)
+yang dapat memproses banyak data dalam satu instruksi.
+SSE, AVX, AVX-512 adalah ekstensi SIMD di prosesor Intel/AMD.
+
+Kompiler dapat mengotomasi vektorisasi dengan flag:
+-ftree-vectorize (sudah termasuk di -O2/-O3)
+
+Vektorisasi dapat dikombinasikan dengan OpenMP untuk
+paralellisme dua tingkat (thread + SIMD).
+
+Prefetching dan Cache Optimization
+Cache miss adalah salah satu bottleneck utama dalam program paralel.
+Strategi untuk mengurangi cache miss:
+- Akses data secara berurutan (sequential access pattern)
+- Data yang sering diakses bersamaan disimpan berdekatan (locality)
+- Gunakan struktur data yang cache-friendly (AoS vs SoA)
+
+False Sharing
+False sharing terjadi ketika dua thread mengakses variabel
+yang berbeda tetapi berada di cache line yang sama.
+Ini menyebabkan cache invalidation yang tidak perlu dan
+memperlambat program secara signifikan.
+
+Solusi: tambahkan padding agar variabel thread yang berbeda
+berada di cache line terpisah.
+
+Debugging Program Paralel
+Tools debugging untuk program paralel:
+- Valgrind + Helgrind: deteksi race condition
+- ThreadSanitizer (-fsanitize=thread): deteksi data race
+- GDB dengan thread support
+- Intel Inspector: analisis concurrency issues
+
+Contoh race condition yang halus:
+int shared_count = 0;
+#pragma omp parallel for
+for (int i = 0; i < N; i++) {
+    shared_count++;  // RACE CONDITION! Gunakan atomic atau reduction
+}
+
+Solusi yang benar:
+int shared_count = 0;
+#pragma omp parallel for reduction(+:shared_count)
+for (int i = 0; i < N; i++) {
+    shared_count++;
+}
+
+Praktik Terbaik Pemrograman C Paralel
+1. Selalu inisialisasi variabel sebelum digunakan
+2. Gunakan const untuk data yang tidak berubah
+3. Hindari global variables sebisa mungkin
+4. Buat kode yang mudah dibaca dan didokumentasi
+5. Uji dengan berbagai jumlah thread
+6. Profil sebelum mengoptimasi
+7. Verifikasi kebenaran hasil paralel vs sekuensial

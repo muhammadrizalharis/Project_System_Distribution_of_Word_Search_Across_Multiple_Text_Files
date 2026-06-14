@@ -1,0 +1,102 @@
+Pemrosesan File dan I/O di C
+
+Pemrosesan file teks dalam bahasa C menggunakan fungsi-fungsi
+dari library standar stdio.h. Pemahaman yang baik tentang
+I/O file sangat penting untuk implementasi pencarian teks.
+
+Membuka dan Menutup File
+FILE *fp = fopen("nama_file.txt", "r");
+if (fp == NULL) {
+    perror("Error membuka file");
+    return -1;
+}
+// ... proses file ...
+fclose(fp);
+
+Mode Pembukaan File:
+- "r"  : read only (file harus ada)
+- "w"  : write only (membuat atau menimpa file)
+- "a"  : append (tambah di akhir file)
+- "r+" : read dan write
+- "rb" : read binary
+
+Membaca File Per Baris
+Cara paling umum membaca file teks adalah per baris:
+char line[1024];
+while (fgets(line, sizeof(line), fp) != NULL) {
+    // proses setiap baris
+    process_line(line);
+}
+
+fgets() membaca satu baris termasuk karakter newline '\n'.
+Perlu diperhatikan bahwa '\n' ikut tersimpan dalam buffer.
+
+Membaca File Sekaligus (Buffer)
+Untuk file kecil, membaca seluruh konten sekaligus lebih efisien:
+fseek(fp, 0, SEEK_END);
+long file_size = ftell(fp);
+fseek(fp, 0, SEEK_SET);
+char *buffer = malloc(file_size + 1);
+fread(buffer, 1, file_size, fp);
+buffer[file_size] = '\0';
+
+Fungsi String untuk Pencarian
+Fungsi-fungsi string penting untuk pencarian teks:
+- strstr(haystack, needle) : cari substring
+- strcmp(s1, s2)           : bandingkan dua string
+- strcasecmp(s1, s2)       : bandingkan case-insensitive (POSIX)
+- strtok(str, delim)       : tokenisasi string
+- strlen(s)                : panjang string
+- toupper(c) / tolower(c)  : konversi case karakter
+
+Pencarian Case-Insensitive
+Untuk pencarian yang tidak peka huruf besar-kecil:
+// Konversi ke lowercase terlebih dahulu
+char lower_line[MAX_LEN];
+char lower_key[MAX_KEY];
+for (int i = 0; line[i]; i++) lower_line[i] = tolower(line[i]);
+for (int i = 0; key[i]; i++) lower_key[i] = tolower(key[i]);
+if (strstr(lower_line, lower_key)) {
+    // ditemukan!
+}
+
+Membaca Nama File dari Direktori
+Di Linux/Mac menggunakan dirent.h:
+DIR *dir = opendir(".");
+struct dirent *entry;
+while ((entry = readdir(dir)) != NULL) {
+    if (entry->d_type == DT_REG) { // regular file
+        printf("File: %s\n", entry->d_name);
+    }
+}
+closedir(dir);
+
+Di Windows menggunakan FindFirstFile/FindNextFile:
+WIN32_FIND_DATA fdata;
+HANDLE h = FindFirstFile("*.txt", &fdata);
+do {
+    printf("File: %s\n", fdata.cFileName);
+} while (FindNextFile(h, &fdata));
+FindClose(h);
+
+Buffer I/O dan Performa
+Stdio.h menggunakan buffered I/O secara default.
+setvbuf() dapat digunakan untuk mengatur ukuran buffer:
+setvbuf(fp, NULL, _IOFBF, 65536); // 64KB buffer
+
+Buffer besar dapat meningkatkan performa I/O secara signifikan,
+terutama saat membaca banyak file dalam pencarian paralel.
+
+Error Handling dalam File I/O
+Selalu cek return value dari fungsi I/O:
+- fopen() mengembalikan NULL jika gagal
+- fgets() mengembalikan NULL saat EOF atau error
+- fread() mengembalikan jumlah item yang berhasil dibaca
+- ferror(fp) mengecek apakah ada error pada file stream
+
+Sinkronisasi File dalam Konteks Paralel
+Ketika banyak thread menulis ke file yang sama:
+- Gunakan critical section atau mutex
+- Atau write ke file terpisah lalu gabungkan
+- Atau kumpulkan hasil di memori dulu, tulis di akhir
+Untuk membaca file yang berbeda, tidak ada masalah sinkronisasi.

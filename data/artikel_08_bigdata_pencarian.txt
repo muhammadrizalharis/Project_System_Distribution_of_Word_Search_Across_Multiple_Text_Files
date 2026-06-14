@@ -1,0 +1,77 @@
+Big Data dan Pencarian Teks Skala Besar
+
+Di era Big Data, kemampuan untuk mencari dan menganalisis
+teks dalam jumlah sangat besar menjadi semakin penting.
+Teknologi pencarian teks skala besar digunakan di berbagai bidang.
+
+MapReduce untuk Pencarian Teks
+MapReduce adalah model pemrograman yang dikembangkan oleh Google
+untuk memproses dataset besar secara paralel di cluster komputer.
+
+Proses MapReduce:
+1. Map phase: setiap node memproses subset data
+   - Input: pasangan (key, value)
+   - Output: pasangan (key, value) baru
+2. Shuffle phase: data dikelompokkan berdasarkan key
+3. Reduce phase: agregasi hasil dari Map phase
+
+Contoh word count dengan MapReduce:
+Map: untuk setiap kata di file, emit (kata, 1)
+Reduce: untuk setiap kata, jumlahkan semua nilainya
+
+Apache Hadoop dan Spark
+Apache Hadoop adalah framework open-source untuk MapReduce.
+Apache Spark adalah framework yang lebih modern dan lebih cepat,
+mendukung in-memory processing untuk performa yang jauh lebih baik.
+
+Spark dapat digunakan untuk pencarian teks dalam terabyte data
+dengan memanfaatkan cluster ribuan komputer secara bersamaan.
+
+Elasticsearch
+Elasticsearch adalah search engine berbasis Apache Lucene.
+Elasticsearch mendukung full-text search yang sangat cepat
+dan mampu menangani miliaran dokumen.
+
+Fitur Elasticsearch:
+- Distributed search di banyak node
+- Near real-time indexing
+- RESTful API
+- Aggregation dan analytics
+- Fuzzy search dan relevance scoring
+
+Inverted Index di Mesin Pencari
+Mesin pencari modern menggunakan inverted index yang sangat besar.
+Ketika pengguna mencari kata "algoritma", mesin pencari:
+1. Lookup "algoritma" di inverted index
+2. Dapatkan daftar semua dokumen yang mengandungnya
+3. Ranking berdasarkan relevansi (TF-IDF, PageRank, dll)
+4. Return hasil dalam milidetik
+
+Algoritma paralel memungkinkan lookup yang sangat cepat ini.
+
+TF-IDF (Term Frequency-Inverse Document Frequency)
+TF-IDF adalah ukuran statistik untuk mengukur relevansi kata
+dalam sebuah dokumen relatif terhadap koleksi dokumen.
+
+TF(t, d) = frekuensi term t dalam dokumen d
+IDF(t)   = log(N / df(t))
+TF-IDF   = TF * IDF
+
+Semakin tinggi TF-IDF, semakin relevan kata tersebut dalam dokumen.
+
+Pemrosesan Bahasa Alami (NLP)
+Pencarian teks modern menggunakan teknik NLP:
+- Tokenization: memecah teks menjadi token
+- Stemming: mereduksi kata ke bentuk dasarnya
+- Lemmatization: mirip stemming tapi linguistically accurate
+- Stop word removal: menghapus kata tidak bermakna
+- Named Entity Recognition: mengenali nama orang, tempat, dll
+
+Parallelisme dalam Big Data
+Untuk dataset besar, parallelisme sangat diperlukan:
+- Data parallelism: setiap node memproses subset data berbeda
+- Task parallelism: setiap node menjalankan tugas berbeda
+- Pipeline parallelism: tahap-tahap pemrosesan berjalan bersamaan
+
+Dengan OpenMP pada satu mesin, dan MPI atau Spark untuk cluster,
+pencarian teks dapat diskalakan dari laptop hingga data center.

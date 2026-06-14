@@ -1,0 +1,84 @@
+Analisis Performa Program Paralel
+
+Mengukur dan menganalisis performa adalah langkah penting dalam
+pengembangan program paralel. Tujuannya adalah memastikan bahwa
+program paralel benar-benar lebih cepat dari versi sekuensial.
+
+Metrik Performa Utama
+
+1. Waktu Eksekusi (Execution Time)
+   T(n,p) = waktu eksekusi dengan n data dan p prosesor
+   T(n,1) = waktu eksekusi sekuensial (baseline)
+
+2. Speedup (Percepatan)
+   Speedup = T(n,1) / T(n,p)
+   Speedup ideal adalah p (linear speedup)
+   Dalam praktik, speedup jarang mencapai nilai ideal karena:
+   - Overhead komunikasi dan sinkronisasi
+   - Bagian sekuensial dari program (Hukum Amdahl)
+   - Load imbalance antar thread
+
+3. Efisiensi (Efficiency)
+   Efisiensi = Speedup / p = T(n,1) / (p * T(n,p))
+   Efisiensi ideal adalah 1.0 (100%)
+   Nilai efisiensi > 0.7 umumnya dianggap baik
+
+4. Scalability
+   Strong scaling: performa dengan jumlah thread meningkat, data tetap
+   Weak scaling: performa ketika data dan thread sama-sama meningkat
+
+Profiling Program Paralel
+Profiling adalah proses menganalisis bagian mana dari program
+yang paling banyak menggunakan waktu (hotspot).
+
+Tools profiling untuk OpenMP:
+- gprof: GNU profiler untuk GCC
+- Intel VTune Profiler: analisis performa mendalam
+- Perf: Linux performance analysis tool
+- OMP_DISPLAY_ENV: menampilkan konfigurasi OpenMP
+
+Pengukuran Waktu dengan omp_get_wtime()
+Fungsi omp_get_wtime() mengembalikan waktu wall-clock dalam detik.
+Cara penggunaannya:
+
+double t_start = omp_get_wtime();
+// ... kode yang diukur ...
+double t_end = omp_get_wtime();
+double elapsed = t_end - t_start;
+
+Overhead OpenMP
+Membuat dan menghancurkan thread memiliki overhead.
+Untuk permasalahan kecil, overhead ini bisa lebih besar
+dari keuntungan paralelisme. Aturan umum: gunakan paralel
+hanya jika pekerjaan per thread cukup besar.
+
+Amdahl's Law vs Gustafson's Law
+Hukum Amdahl pessimistik: batas speedup ditentukan oleh
+bagian sekuensial yang tidak bisa diparalelkan.
+
+Hukum Gustafson lebih optimistik: dengan data yang lebih besar,
+proporsi kode paralel biasanya meningkat, sehingga speedup
+bisa mendekati linear.
+
+Bottleneck I/O dalam Pencarian File
+Untuk program pencarian file, bottleneck utama adalah I/O disk.
+- SSD jauh lebih cepat dari HDD untuk random access
+- OS caching (page cache) dapat mempercepat pembacaan berulang
+- Prefetching dapat meningkatkan performa I/O
+- RAID dan NVMe mendukung parallel I/O yang lebih baik
+
+Hasil Benchmark Tipikal
+Untuk pencarian kata dalam banyak file teks:
+- 1 thread  : baseline (T_seq)
+- 2 thread  : speedup ~1.8x (efisiensi ~0.9)
+- 4 thread  : speedup ~3.2x (efisiensi ~0.8)
+- 8 thread  : speedup ~5.5x (efisiensi ~0.69)
+
+Penurunan efisiensi disebabkan oleh overhead OpenMP dan
+keterbatasan bandwidth I/O storage device.
+
+Visualisasi Data Performa
+Grafik yang umum digunakan:
+- Bar chart: perbandingan waktu eksekusi
+- Line chart: speedup vs jumlah thread
+- Heatmap: efisiensi pada berbagai konfigurasi

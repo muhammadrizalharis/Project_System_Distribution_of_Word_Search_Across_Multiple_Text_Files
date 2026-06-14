@@ -1,0 +1,66 @@
+Struktur Data untuk Pencarian
+
+Struktur data yang efisien sangat penting dalam implementasi
+sistem pencarian teks. Pemilihan struktur data yang tepat
+dapat meningkatkan performa pencarian secara signifikan.
+
+Trie (Prefix Tree)
+Trie adalah struktur data pohon yang digunakan untuk menyimpan
+kumpulan string. Trie sangat efisien untuk pencarian prefix
+dan autocompletion. Setiap node merepresentasikan satu karakter.
+
+Inverted Index
+Inverted index adalah struktur data yang memetakan konten
+(kata) ke lokasi kemunculannya dalam database atau koleksi file.
+Mesin pencari seperti Google menggunakan inverted index untuk
+memungkinkan pencarian yang sangat cepat di antara miliaran dokumen.
+
+Struktur inverted index:
+- Dictionary: daftar semua kata unik (vocabulary)
+- Posting list: untuk setiap kata, daftar dokumen yang mengandungnya
+
+Hash Table untuk Pencarian
+Hash table digunakan untuk menyimpan kata-kata yang sudah
+ditemukan sehingga pencarian duplikat bisa dilakukan dalam O(1).
+Thread-safe hash table diperlukan dalam konteks parallel programming
+untuk menghindari data race.
+
+Suffix Array
+Suffix array adalah array yang berisi semua suffix dari sebuah
+string yang diurutkan secara leksikografi. Digunakan untuk
+pencarian pola yang efisien dalam waktu O(m log n).
+
+B-Tree dan Database
+Untuk skala yang lebih besar, pencarian teks sering dilakukan
+dengan bantuan database yang menggunakan B-Tree index.
+Full-text search index memungkinkan pencarian kata yang sangat
+cepat bahkan pada dataset berukuran terabyte.
+
+Thread Safety dalam Struktur Data
+Ketika menggunakan OpenMP atau thread lainnya, struktur data
+yang diakses oleh banyak thread harus dilindungi:
+- Mutex/lock untuk critical section
+- Atomic operations untuk operasi sederhana
+- Lock-free data structures untuk performa tinggi
+- Thread-local storage untuk data privat setiap thread
+
+Contoh penggunaan atomic di OpenMP:
+#pragma omp atomic
+total_count++;
+
+Atau dengan critical section:
+#pragma omp critical
+{
+    results_list.push(new_result);
+}
+
+Memory Layout dan Cache Efficiency
+Untuk performa optimal pada program paralel yang membaca banyak file,
+penting untuk memperhatikan cache locality. Data yang sering diakses
+sebaiknya disimpan berdekatan dalam memori (cache-friendly layout).
+
+Buffer dan I/O Paralel
+Membaca file secara paralel dapat meningkatkan performa ketika
+storage system mendukung parallel I/O. Namun perlu diperhatikan
+bahwa akses disk yang terlalu banyak secara bersamaan bisa
+menyebabkan thrashing dan justru memperlambat proses.

@@ -1,0 +1,70 @@
+Algoritma Pencarian Teks
+
+Pencarian teks (text search) adalah proses mencari kemunculan suatu
+pola (pattern) di dalam teks yang panjang. Pencarian kata merupakan
+salah satu operasi paling dasar dalam pengolahan teks.
+
+Algoritma Naif (Brute Force)
+Algoritma pencarian teks paling sederhana adalah algoritma naif.
+Algoritma ini mencoba mencocokkan pola pada setiap posisi teks.
+Kompleksitas waktu algoritma naif adalah O(n * m) dimana n adalah
+panjang teks dan m adalah panjang pola.
+
+Algoritma Knuth-Morris-Pratt (KMP)
+Algoritma KMP meningkatkan efisiensi pencarian dengan menghindari
+perbandingan yang tidak perlu. KMP menggunakan fungsi kegagalan
+(failure function) untuk melompat ke posisi yang tepat setelah
+ketidakcocokan. Kompleksitas waktu: O(n + m).
+
+Algoritma Boyer-Moore
+Algoritma Boyer-Moore adalah salah satu algoritma pencarian pola
+yang paling efisien dalam praktik. Algoritma ini membandingkan
+dari kanan ke kiri dan menggunakan dua heuristik:
+1. Bad Character Heuristic
+2. Good Suffix Heuristic
+Pada banyak kasus, Boyer-Moore lebih cepat dari KMP.
+
+Algoritma Rabin-Karp
+Rabin-Karp menggunakan hash rolling untuk membandingkan pola.
+Ide utamanya adalah menghitung hash dari setiap substring teks
+yang panjangnya sama dengan pola, lalu membandingkan hash tersebut.
+Kompleksitas rata-rata: O(n + m).
+
+Pencarian Teks dalam File
+Ketika mencari kata dalam banyak file teks, waktu eksekusi
+dapat menjadi sangat lama jika dilakukan secara sekuensial.
+Solusinya adalah menggunakan pemrosesan paralel, dimana setiap
+thread atau proses menangani subset file yang berbeda.
+
+Pencarian Paralel dalam File Teks
+Dengan menggunakan OpenMP, setiap thread dapat mencari kata
+dalam file yang berbeda secara bersamaan. Hal ini dapat
+mengurangi waktu eksekusi secara signifikan, terutama ketika
+jumlah file sangat besar atau file berukuran besar.
+
+Strategi Distribusi File
+Ada beberapa strategi untuk mendistribusikan file ke thread:
+1. Static Distribution: file dibagi merata ke setiap thread
+2. Dynamic Distribution: thread mengambil file berikutnya
+   ketika selesai memproses file sebelumnya
+3. Guided Distribution: blok iterasi mengecil secara bertahap
+
+Dynamic distribution lebih baik untuk file dengan ukuran
+yang bervariasi karena mencegah beberapa thread menganggur
+sementara thread lain masih bekerja keras.
+
+Regex dan Pattern Matching
+Regular expression (regex) adalah pola pencarian yang lebih
+fleksibel. Regex memungkinkan pencarian dengan wildcard,
+karakter kelas, dan pola kompleks lainnya.
+
+Contoh pattern regex:
+- \bkata\b    : kata utuh (whole word)
+- kata.*lain  : kata diikuti teks apapun lalu lain
+- [Kk]ata     : Kata atau kata (case insensitive)
+
+Case-Insensitive Search
+Pencarian case-insensitive mengabaikan perbedaan huruf besar
+dan kecil. Implementasinya bisa dengan mengkonversi semua
+teks ke lowercase sebelum membandingkan, atau menggunakan
+fungsi strcmp yang case-insensitive seperti strcasecmp.

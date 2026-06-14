@@ -1,0 +1,75 @@
+OpenMP: Open Multi-Processing
+
+OpenMP (Open Multi-Processing) adalah API pemrograman paralel untuk
+bahasa C, C++, dan Fortran. API ini bekerja pada sistem shared-memory
+multiprocessor. OpenMP menggunakan model fork-join untuk eksekusi paralel.
+
+Direktif OpenMP Utama
+OpenMP menyediakan berbagai direktif untuk mengontrol paralelisme:
+
+1. #pragma omp parallel
+   Membuat region paralel dimana beberapa thread dieksekusi bersamaan.
+   Contoh:
+   #pragma omp parallel
+   {
+       printf("Thread %d dari %d\n", omp_get_thread_num(), omp_get_num_threads());
+   }
+
+2. #pragma omp for
+   Mendistribusikan iterasi loop ke beberapa thread secara otomatis.
+   OpenMP akan membagi iterasi secara merata di antara thread.
+   Contoh:
+   #pragma omp parallel for
+   for (int i = 0; i < N; i++) {
+       array[i] = compute(i);
+   }
+
+3. #pragma omp sections
+   Membagi kode menjadi beberapa section yang dieksekusi paralel.
+
+4. #pragma omp critical
+   Menandai region kritis yang hanya boleh diakses satu thread dalam satu waktu.
+   Penting untuk mencegah race condition pada data bersama.
+
+5. #pragma omp reduction
+   Mengumpulkan hasil dari semua thread menggunakan operasi tertentu.
+   Contoh: reduction(+:sum) untuk menjumlahkan nilai dari semua thread.
+
+Klausa OpenMP
+Beberapa klausa penting dalam OpenMP:
+- private(var)      : setiap thread memiliki salinan variabel sendiri
+- shared(var)       : semua thread berbagi satu variabel
+- firstprivate(var) : private dengan nilai awal dari thread master
+- lastprivate(var)  : private, nilai akhir dikembalikan ke thread master
+- schedule(type)    : mengatur cara pembagian iterasi (static, dynamic, guided)
+- num_threads(n)    : menentukan jumlah thread yang digunakan
+- nowait            : thread tidak menunggu di implicit barrier
+
+Fungsi Runtime OpenMP
+- omp_get_thread_num() : nomor thread saat ini
+- omp_get_num_threads() : total thread aktif
+- omp_set_num_threads() : set jumlah thread
+- omp_get_wtime()      : waktu wall-clock untuk pengukuran performa
+- omp_get_max_threads() : maksimum thread yang tersedia
+
+Contoh Program Sederhana dengan OpenMP
+Program pencarian kata secara paralel menggunakan OpenMP dapat
+memanfaatkan direktif parallel for dengan schedule dynamic untuk
+membagi pekerjaan pencarian di antara thread-thread yang tersedia.
+
+Setiap thread akan menangani subset file teks yang berbeda, sehingga
+pencarian dapat dilakukan secara bersamaan dan total waktu berkurang.
+Hasil dari masing-masing thread dikumpulkan menggunakan critical section
+atau reduction clause untuk menghindari data race.
+
+Kompilasi Program OpenMP
+Untuk mengkompilasi program C dengan OpenMP menggunakan GCC:
+  gcc -O2 -fopenmp -o program program.c
+
+Untuk MSVC di Windows:
+  cl /openmp program.c
+
+Variabel Lingkungan
+- OMP_NUM_THREADS  : set jumlah thread default
+- OMP_SCHEDULE     : set jenis schedule default
+- OMP_DYNAMIC      : aktifkan penyesuaian thread secara dinamis

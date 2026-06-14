@@ -1,0 +1,50 @@
+Pengantar Komputasi Paralel
+
+Komputasi paralel adalah teknik pemrosesan informasi yang menekankan pada
+penggunaan banyak elemen pemrosesan secara bersamaan untuk menyelesaikan
+suatu masalah komputasi. Algoritma paralel dirancang untuk memanfaatkan
+banyak prosesor atau inti (core) secara simultan.
+
+Sejarah Komputasi Paralel
+Komputasi paralel sudah dikenal sejak era komputer mainframe. Pada tahun
+1960-an, mesin seperti ILLIAC IV mulai memperkenalkan konsep vektor dan
+array processor. Perkembangan algoritma paralel terus berlanjut seiring
+kemajuan teknologi prosesor multi-core.
+
+Model Pemrograman Paralel
+Terdapat beberapa model utama dalam pemrograman paralel, antara lain:
+1. Shared Memory Model - semua prosesor berbagi satu ruang alamat memori
+2. Distributed Memory Model - setiap prosesor memiliki memori tersendiri
+3. Hybrid Model - kombinasi dari shared dan distributed memory
+
+OpenMP adalah antarmuka pemrograman aplikasi (API) yang mendukung
+pemrograman paralel multi-platform untuk bahasa C, C++, dan Fortran.
+OpenMP menggunakan direktif pragma untuk mengontrol eksekusi paralel.
+
+Manfaat Komputasi Paralel
+- Mengurangi waktu komputasi untuk masalah besar
+- Memungkinkan penyelesaian masalah yang terlalu besar untuk satu prosesor
+- Meningkatkan throughput sistem
+- Algoritma paralel dapat memanfaatkan arsitektur modern
+
+Tantangan dalam Pemrograman Paralel
+Salah satu tantangan utama adalah race condition, yaitu kondisi dimana
+dua atau lebih thread mencoba mengakses data bersama secara bersamaan.
+Sinkronisasi thread diperlukan untuk mencegah race condition.
+Deadlock adalah masalah lain yang sering muncul dalam pemrograman paralel.
+Load balancing juga penting agar semua thread bekerja secara efisien.
+
+Hukum Amdahl
+Hukum Amdahl menyatakan bahwa percepatan (speedup) yang dapat dicapai
+dengan paralelisme dibatasi oleh bagian kode yang harus dieksekusi secara
+sekuensial. Jika p adalah proporsi kode yang dapat diparalelkan, maka:
+Speedup = 1 / (1 - p + p/n)
+dimana n adalah jumlah prosesor.
+
+Aplikasi Komputasi Paralel
+- Simulasi cuaca dan iklim
+- Rendering grafis 3D
+- Analisis data skala besar (Big Data)
+- Machine learning dan deep learning
+- Penelitian bioinformatika
+- Simulasi dinamika molekuler

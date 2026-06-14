@@ -1,0 +1,77 @@
+Sistem Operasi dan Manajemen Thread
+
+Sistem operasi modern mendukung eksekusi program secara paralel
+melalui mekanisme proses dan thread. Pemahaman tentang cara
+OS mengelola thread sangat penting untuk pemrograman paralel.
+
+Proses vs Thread
+Proses adalah program yang sedang dieksekusi dengan ruang memori tersendiri.
+Thread adalah unit eksekusi yang lebih ringan dalam sebuah proses.
+Semua thread dalam satu proses berbagi memori yang sama.
+
+Keuntungan thread vs proses:
+- Pembuatan thread lebih cepat
+- Komunikasi antar thread lebih efisien (shared memory)
+- Context switch thread lebih ringan
+- Cocok untuk shared-memory parallel programming
+
+Scheduler OS
+OS scheduler bertanggung jawab untuk mengatur eksekusi thread.
+Thread scheduling policies:
+- FIFO (First In First Out): tidak ada preemption
+- Round Robin: setiap thread dapat berjalan dalam time quantum
+- Priority-based: thread dengan prioritas tinggi dieksekusi duluan
+- Work-stealing: thread idle mencuri pekerjaan dari thread lain
+
+POSIX Threads (pthreads)
+pthreads adalah API standar untuk pemrograman thread di Unix/Linux.
+OpenMP dibangun di atas pthreads (pada implementasi GCC/Clang).
+
+Fungsi pthreads dasar:
+- pthread_create()  : membuat thread baru
+- pthread_join()    : menunggu thread selesai
+- pthread_mutex_*() : operasi mutex untuk sinkronisasi
+- pthread_cond_*()  : condition variables
+
+Windows Threads
+Di Windows, threading menggunakan Win32 API:
+- CreateThread()    : membuat thread
+- WaitForSingleObject() : menunggu thread selesai
+- CRITICAL_SECTION  : untuk sinkronisasi
+- Semaphore dan Event untuk sinkronisasi lanjutan
+
+OpenMP di atas pthreads
+Kompiler GCC mengimplementasikan OpenMP menggunakan pthreads
+di belakang layar. Direktif #pragma omp parallel otomatis
+membuat thread pool dan mendistribusikan pekerjaan.
+
+Thread Pool
+Thread pool adalah sekumpulan thread yang sudah dibuat sebelumnya
+dan siap menerima pekerjaan. OpenMP biasanya menggunakan thread pool
+untuk menghindari overhead pembuatan/penghancuran thread berulang.
+
+Contoh thread pool sederhana:
+- Master thread membagi pekerjaan
+- Worker threads mengambil pekerjaan dari antrian
+- Master thread mengumpulkan hasil
+
+Sinkronisasi dan Race Condition
+Race condition terjadi ketika dua thread mengakses data bersama
+tanpa sinkronisasi yang tepat. Contoh:
+Thread 1: count = count + 1  (read, increment, write)
+Thread 2: count = count + 1  (read, increment, write)
+Jika tidak disinkronisasi, nilai akhir bisa salah.
+
+Solusi: gunakan mutex, atomic operation, atau reduction di OpenMP.
+
+Memory Model Paralel
+Pada sistem multi-core, setiap core memiliki cache L1/L2 sendiri.
+Ketika satu thread mengubah nilai, thread lain mungkin masih
+menggunakan nilai lama yang ada di cache mereka (cache coherency).
+OpenMP menangani masalah ini dengan flush operation dan barrier.
+
+Affinity Thread
+Thread affinity mengatur pada CPU/core mana sebuah thread berjalan.
+Mengikat thread ke core tertentu dapat mengurangi cache miss
+dan meningkatkan performa pada aplikasi tertentu.
+Variabel OMP_PROC_BIND mengontrol thread affinity di OpenMP.
