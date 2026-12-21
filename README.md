@@ -552,7 +552,7 @@ gcc -fopenmp -o program.exe program.c
 ```
 **Solusi:** Pastikan path direktori benar. Gunakan path absolut jika perlu:
 ```powershell
-..\build\parallel_search.exe "kata" "D:\DATA_RIZAL\...\data" 4
+..\build\parallel_search.exe "kata" "D:\path\ke\folder\data" 4
 ```
 
 ---
