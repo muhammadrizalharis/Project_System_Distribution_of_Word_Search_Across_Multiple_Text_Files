@@ -1,0 +1,8 @@
+# Hasil kompilasi
+build/*
+!build/.gitkeep
+*.exe
+*.o
+
+.vscode/
+.DS_Store
